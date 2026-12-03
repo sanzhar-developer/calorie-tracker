@@ -12,7 +12,8 @@ wheels/
 # Data and results of experments
 data/
 outputs/
-
+# Results of experiments
+docs/
 #Secrets for project
 .env
 
