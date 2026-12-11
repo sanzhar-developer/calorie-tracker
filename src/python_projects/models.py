@@ -8,6 +8,7 @@ class User(Base):
     __tablename__ = "users"
     habits: Mapped[list["Habit"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     username: Mapped[str] = mapped_column(nullable=False, unique=True)
+    email: Mapped[str] = mapped_column(nullable=False, unique=True)
     password: Mapped[str]
     attempt_ai: Mapped[int] = mapped_column(default=0)
 class Habit(Base):
