@@ -1,5 +1,5 @@
 from sqlalchemy import select
-from python_projects.schemas import UserCreate, UserRead
+from python_projects.schemas import UserCreate, UserRead, UserLogin
 from python_projects.models import User
 from fastapi import Depends, FastAPI, HTTPException
 from python_projects.database import get_db
@@ -25,7 +25,12 @@ def register_user(user: UserCreate, db = Depends(get_db)):
     db.commit()
     db.refresh(new_user)
     return new_user
-
+@app.post("/login", response_model=UserRead)
+def login_user(user: UserLogin, db = Depends(get_db)):
+    dbuser = db.scalar(select(User).where(User.email == user.email))
+    if dbuser is None or not passhash.verify(user.password, dbuser.password):
+        raise HTTPException(status_code=401, detail="Неверная почта или пароль")
+    return dbuser
 # @app.post("/habits/", status_code=201)
 # def create_habit(habit: HabitCreate):
 #     if habit.name.strip() == "":

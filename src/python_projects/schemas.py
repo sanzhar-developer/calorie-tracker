@@ -9,6 +9,9 @@ class UserRead(BaseModel):
     username: str
     email: EmailStr
     model_config = ConfigDict(from_attributes=True)
+class UserLogin(BaseModel):
+    email: EmailStr
+    password: str    
 class HabitCreate(BaseModel):
     id: str | None = None
     name: str = Field(..., example="Чтение")
