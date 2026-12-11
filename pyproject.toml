@@ -16,6 +16,7 @@ dependencies = [
     "pillow>=13.0.0",
     "psycopg2>=2.9.13",
     "pwdlib[argon2]>=0.4.2",
+    "pyjwt>=2.15.1",
     "sqlalchemy>=2.1.9",
     "torch>=2.11.0",
     "torchvision>=0.26.0",
