@@ -1,4 +1,6 @@
 from sqlalchemy import select
+from typing import Annotated
+from fastapi.security import OAuth2PasswordBearer
 from python_projects.schemas import UserCreate, UserRead, UserLogin, Token
 from python_projects.models import User
 from fastapi import Depends, FastAPI, HTTPException
@@ -9,6 +11,8 @@ from pwdlib import PasswordHash
 
 app = FastAPI()
 passhash = PasswordHash.recommended()
+
+db = Annotated[str, Depends()]
 
 @app.post("/register", response_model=UserRead,status_code=201)
 def register_user(user: UserCreate, db = Depends(get_db)):
