@@ -5,7 +5,7 @@ from python_projects.schemas import UserCreate, UserRead, UserLogin, Token
 from python_projects.models import User
 from fastapi import Depends, FastAPI, HTTPException
 from python_projects.database import get_db
-from python_projects.auth import create_access_token
+from python_projects.auth import create_access_token, get_current_user
 from pwdlib import PasswordHash
 
 
@@ -36,6 +36,9 @@ def login_user(user: UserLogin, db = Depends(get_db)):
     if dbuser is None or not passhash.verify(user.password, dbuser.password):
         raise HTTPException(status_code=401, detail="Неверная почта или пароль")
     return Token(access_token=create_access_token(dbuser.id))
+@app.get("/profile", response_model=UserRead)
+def get_profile(user = Depends(get_current_user)):
+    return user
 # @app.post("/habits/", status_code=201)
 # def create_habit(habit: HabitCreate):
 #     if habit.name.strip() == "":
